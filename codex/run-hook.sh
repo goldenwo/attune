@@ -37,7 +37,7 @@ ADAPTER="$SCRIPT_DIR/adapt-payload.py"
 # Hook-env parity (2026-09-10). Claude Code exports its settings.json `env` block
 # (YAGNI_MODE, CLAUDE_HOOK_LOG, PYTHONUTF8, UM_SERVER_URL, ...) to hooks AND the
 # model's shell; Codex gives hooks only its own process env, so env-gated hooks
-# (session-start-yagni is silent unless YAGNI_MODE=on) diverge. bin/codex-bootstrap.sh
+# (telemetry is off unless CLAUDE_HOOK_LOG=1) diverge. bin/codex-bootstrap.sh
 # renders that block to a user-owned file; sourcing it here is the hook-side twin of
 # Codex's [shell_environment_policy.set] (the model-shell side). Absent file = no-op.
 HOOK_ENV="${CODEX_HOME:-$HOME/.codex}/harness-hook-env.sh"
